@@ -42,14 +42,14 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Run postprocessor tests and build debug APK
-        working-directory: android-app
+        working-directory: AI_Deploy/android-app
         run: gradle testDebugUnitTest assembleDebug
 
       - name: Upload downloadable debug APK
         uses: actions/upload-artifact@v4
         with:
           name: yolo-onnx-camera-debug-apk
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: AI_Deploy/android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -59,6 +59,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            android-app/app/build/outputs/apk/debug/app-debug.apk \
+            AI_Deploy/android-app/app/build/outputs/apk/debug/app-debug.apk \
             --title "YOLO ONNX Camera $GITHUB_REF_NAME" \
             --generate-notes
